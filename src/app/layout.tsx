@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     images: ["/og-logo.png"],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description: shortDescription,
     images: ["/og-logo.png"],

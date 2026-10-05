@@ -23,7 +23,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="flex flex-col text-sm gap-4">
-          <div className="flex flex-col">
+          <div className="flex flex-col gap-2">
             <a
               href="/docs/dogovor-oferty.pdf"
               target="_blank"

@@ -45,12 +45,11 @@ const ConsultationModal: React.FC<ConsultationModalProps> = ({ onClose }) => {
       await sendConsultation({ name, phone, comment, website });
       setStatus("submitted");
     } catch (e) {
-      console.log(e);
-      debugger;
-      const customError = e as Error;
-      customError.message
-        ? setError(customError.message)
-        : setError("Не удалось отправить заявку. Попробуйте ещё раз.");
+      const message =
+        e instanceof Error && e.message
+          ? e.message
+          : "Не удалось отправить заявку. Попробуйте ещё раз.";
+      setError(message);
       setStatus("idle");
     }
   };

@@ -2,8 +2,16 @@
   background: var(--gray-light);
 }
 
+/* Mobile-first: 1rem here, stepping up to 1.125rem from md. */
 .about-text {
-  font-size: 1.125rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.7;
   text-align: justify;
+}
+
+@media (--md) {
+  .about-text {
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
 }
