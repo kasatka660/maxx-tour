@@ -1,9 +1,11 @@
 import type { Visa } from "./visa-card/VisaCard";
 
-// TODO: подставьте реальные данные для каждой страны.
-// Пока во всех странах продублирована информация Греции — замените по мере
-// поступления данных (города подачи, ссылки, сборы и т.д.).
-export const visas: Visa[] = [
+// Content baked in at build time, used whenever the Google Sheet cannot be
+// read: CONTENT_SHEET_URL unset, the fetch failing, or every row coming back
+// malformed. The site therefore renders correctly even if the sheet is deleted,
+// renamed or filled with nonsense — see visas-source.ts.
+
+export const fallbackVisas: Visa[] = [
   {
     id: "germany",
     country: "Германия",

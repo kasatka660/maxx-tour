@@ -1,9 +1,13 @@
-import React from "react";
 import "./Visas.css";
 import VisaCard from "./visa-card/VisaCard";
-import { visas } from "./visas-data";
+import { getVisas } from "./visas-source";
 
-const Visas: React.FC = () => {
+// Async server component: the visa list comes from the published content sheet
+// at build time and is refreshed in the background by the revalidate window in
+// fetch-sheet.ts. The page stays prerendered.
+const Visas = async () => {
+  const visas = await getVisas();
+
   return (
     <section className="visas-container" id="visas">
       <div className="container container-padded">
