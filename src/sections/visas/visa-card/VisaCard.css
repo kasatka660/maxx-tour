@@ -1,6 +1,6 @@
 .visa-card {
   flex: 0 0 auto;
-  width: 200px;
+  width: 12.5rem;
   cursor: pointer;
   scroll-snap-align: start;
   background: var(--white);
@@ -25,7 +25,7 @@
 
 .visa-country {
   margin-top: 0.75rem;
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
   font-weight: 600;
   color: var(--dark);
 }
@@ -67,5 +67,6 @@
 @media (--md) {
   .visa-card {
     width: auto;
+    min-width: 12.5rem;
   }
 }

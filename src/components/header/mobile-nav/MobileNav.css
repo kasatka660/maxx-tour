@@ -1,25 +1,28 @@
-/* Mobile dropdown panel — full window width, collapsed by default, drops
-   down when open. Background comes from the (menu-open) header behind it. */
 .mobile-nav {
   flex-direction: column;
   gap: 0.5rem;
   padding: 0 2rem;
-  max-height: 0;
+  height: 0;
   overflow: hidden;
   opacity: 0;
+  /* Hidden after the fade so the links can't be reached by keyboard while the
+     panel is collapsed. */
+  visibility: hidden;
   transition:
-    max-height 0.3s ease,
+    height 0.3s ease,
     opacity 0.3s ease,
-    padding 0.3s ease;
+    padding 0.3s ease,
+    visibility 0s linear 0.3s;
 }
 
 .mobile-nav.open {
   /* Fill the viewport below the header row for a full-screen menu. */
-  max-height: 100svh;
-  height: calc(100svh - 72px);
+  height: calc(100svh - var(--header-height));
   opacity: 1;
+  visibility: visible;
   padding: 1.5rem 2rem;
   overflow-y: auto;
+  transition-delay: 0s;
 }
 
 /* White panel, so its links use the dark text colour regardless of scroll state. */

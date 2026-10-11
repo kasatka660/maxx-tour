@@ -2,7 +2,7 @@
    components/modal/modal.css; only visa-specific styling is below. */
 
 .visa-modal {
-  max-width: 500px;
+  max-width: 31.25rem;
   padding: 2rem;
   text-align: left;
 }

@@ -17,5 +17,5 @@ h2 {
 /* Offset anchored sections so they aren't hidden behind the fixed header
    when scrolled into view from the nav links. */
 section[id] {
-  scroll-margin-top: 90px;
+  scroll-margin-top: calc(var(--header-height) + 18px);
 }

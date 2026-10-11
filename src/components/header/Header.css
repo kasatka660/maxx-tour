@@ -1,3 +1,14 @@
+/* The header's background changes in two independent ways — `scrolled-header`
+   and `menu-open` — so the transition belongs on the base element. Declared
+   inside `.scrolled-header` it only ran while scrolled, which made the white
+   menu backdrop vanish instantly on close while the panel was still fading. */
+#header {
+  transition:
+    background-color 0.3s ease,
+    backdrop-filter 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
 .scrolled-header {
   .header-link {
     color: var(--black);
@@ -15,9 +26,6 @@
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
   background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
-  transition:
-    background-color 0.3s ease,
-    backdrop-filter 0.3s ease;
 }
 
 .hamburger {

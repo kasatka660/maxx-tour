@@ -6,7 +6,11 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  padding: 100px 20px 110px;
+  /* Bottom padding in rem: it has to clear --advantages-overlap (80px),
+     and the clearance must grow with the text, or a reader on a large
+     browser font ends up with the advantages card over the CTA. 7rem is
+     the 110px this used to be, give or take 2px. */
+  padding: 100px 20px 7rem;
   overflow: hidden;
   text-align: center;
 }
@@ -89,7 +93,9 @@
 @media (--md) {
   .hero {
     min-height: 70vh;
-    padding: 100px clamp(40px, 8vw, 120px) 40px;
+    /* 2.5rem == the 40px this was; at a doubled root font it reaches 80px
+       and exactly clears --advantages-overlap. */
+    padding: 100px clamp(40px, 8vw, 120px) 2.5rem;
   }
 }
 

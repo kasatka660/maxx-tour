@@ -25,6 +25,19 @@
   --gray: #888;
   --blue: #0088cc;
   --purple: #7360f2;
+
+  /** Layout */
+  /* The header has no height of its own — it is sized by its content — so this
+     is the one place that pins it, for the rules that need to offset by it.
+     Deliberately px: the two consumers (the mobile menu's height and the
+     anchor scroll offset) want a fixed physical offset, not one that drifts. */
+  --header-height: 72px;
+
+  /* How far the advantages card is pulled up over the hero. Fixed, like the
+     header height: it is a decorative overlap onto the background image, not
+     something that should grow with the text. The hero reserves at least this
+     much bottom padding so the overlap can never reach the CTA — see Hero.css. */
+  --advantages-overlap: 80px;
 }
 
 html,
