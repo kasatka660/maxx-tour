@@ -52,6 +52,14 @@
   color: var(--red);
 }
 
+a.mobile-contact-item {
+  transition: color 0.2s ease;
+}
+
+a.mobile-contact-item:hover {
+  color: var(--red-dark);
+}
+
 .mobile-nav-socials {
   justify-content: space-around;
   margin-top: 1.5rem;

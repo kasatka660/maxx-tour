@@ -1,0 +1,19 @@
+/* The search card is pulled up over the bottom of the hero. It is a sibling of
+   the hero rather than a child, because the hero clips its overflow and would
+   cut off the widget's dropdowns (cities, calendar). */
+.tours-card {
+  position: relative;
+  z-index: 2;
+  max-width: 75rem;
+  margin: calc(-1 * var(--tours-overlap)) auto 0;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  /* No overflow: hidden here — the widget's dropdowns must escape the card. */
+}
+
+/* /tours has no hero to overlap, so the card stays in normal flow. */
+.tours-section--standalone .tours-card {
+  margin-top: 0;
+}

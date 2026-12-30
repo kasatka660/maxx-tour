@@ -18,8 +18,6 @@ export const sendConsultation = async ({
   });
 
   if (!response.ok) {
-    // The route puts a user-facing Russian message in `error`; .catch covers a
-    // response that isn't JSON at all (a proxy error page, say).
     const body = await response.json().catch(() => null);
     throw new Error(
       body?.error ?? "Не удалось отправить заявку. Попробуйте ещё раз.",

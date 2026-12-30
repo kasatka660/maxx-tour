@@ -29,3 +29,19 @@
 .messenger-btn--viber {
   background-color: var(--purple);
 }
+
+/* The address opens the office on Yandex Maps in a new tab. */
+.contacts-address-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 0, 0.25);
+  text-underline-offset: 3px;
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.contacts-address-link:hover {
+  color: var(--red-dark);
+  text-decoration-color: currentColor;
+}

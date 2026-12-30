@@ -8,6 +8,7 @@ import {
   ClockIcon,
 } from "../../components/contact-icons/ContactIcons";
 import Map from "../../components/map/Map";
+import { YANDEX_MAPS_URL } from "../../components/map/office-location";
 
 const Contacts: React.FC = () => {
   return (
@@ -50,20 +51,24 @@ const Contacts: React.FC = () => {
             </div>
             <div className="flex items-center gap-4">
               <LocationIcon size={20} color="var(--red)" />
-              <span>
-                <span>
-                  проспект газеты Правды, 1<br />
-                  <small>(вход через магазин "Семь Пятниц")</small>
-                </span>
-              </span>
+              <a
+                href={YANDEX_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contacts-address-link"
+                aria-label="проспект газеты Правды, 1, вход через магазин «Семь Пятниц» — открыть на Яндекс Картах"
+              >
+                проспект газеты Правды, 1<br />
+                <small>(вход через магазин "Семь Пятниц")</small>
+              </a>
             </div>
             <div className="flex items-center gap-4">
               <ClockIcon size={20} color="var(--red)" />
               <span>
                 <span>
-                  Пн–Пт: 10:00–19:00
+                  Пн–Пт: 11:00–20:00
                   <br />
-                  Сб: 11:00–15:00
+                  Сб: по предварительной записи
                 </span>
               </span>
             </div>

@@ -1,0 +1,97 @@
+.tours-page {
+  padding-bottom: 64px;
+}
+
+/* ---- Hero: abstract, from the logo ----
+   Warm cream ground; the yellow globe + red flight route echo the logo's "o".
+   Top padding clears the fixed header (~80px on mobile, ~113px from md with
+   the contact strip). Bottom padding must clear --tours-overlap (80px) so
+   the search card pulled up over the hero never reaches the subtitle; rem so
+   the clearance grows with a larger browser font. */
+.tours-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 116px 24px 7.5rem;
+  background: linear-gradient(135deg, #fff9f0 0%, #fff1e2 100%);
+}
+
+@media (--md) {
+  .tours-hero {
+    padding-top: 160px;
+    padding-bottom: 7.5rem;
+  }
+}
+
+/* The drawing sits at the right end of the 75rem content column, clear of
+   the left-aligned text. Hidden on phones, where it would sit behind it. */
+.tours-hero__globe {
+  display: none;
+  position: absolute;
+  top: 30px;
+  right: max(24px, calc((100% - 75rem) / 2));
+  width: min(40rem, 55%);
+  height: auto;
+  pointer-events: none;
+}
+
+@media (--md) {
+  .tours-hero__globe {
+    display: block;
+  }
+}
+
+.tours-hero__globe-body {
+  opacity: 0.55;
+}
+
+.tours-hero__globe-lines {
+  fill: none;
+  stroke: #f5b800;
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.tours-hero__orbit {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  opacity: 0.18;
+}
+
+.tours-hero__route {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 12;
+  opacity: 0.7;
+}
+
+.tours-hero__plane {
+  fill: var(--red);
+}
+
+.tours-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 75rem;
+  margin: 0 auto;
+  color: var(--dark);
+}
+
+.tours-hero__title {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.tours-hero__accent {
+  color: var(--red);
+}
+
+.tours-hero__subtitle {
+  max-width: 35rem;
+  font-size: clamp(1rem, 2.2vw, 1.2rem);
+  line-height: 1.55;
+}

@@ -7,7 +7,7 @@
   font-family: Arial, Avenir, Helvetica, sans-serif, system-ui;
   line-height: 1.5;
   font-weight: 400;
-  color-scheme: light dark;
+  color-scheme: light;
   color: var(--dark);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -16,10 +16,9 @@
   /** Colors */
   --red: #e30613;
   --red-dark: #c00510;
-  --yellow: #f5c518;
+  --yellow: #ffd72e; /* logo yellow */
   --dark: #333;
   --dark-bg: #1a1a2e;
-  --black: #000;
   --white: #fff;
   --gray-light: #f7f7fa;
   --gray: #888;
@@ -33,11 +32,11 @@
      anchor scroll offset) want a fixed physical offset, not one that drifts. */
   --header-height: 72px;
 
-  /* How far the advantages card is pulled up over the hero. Fixed, like the
+  /* How far the tour-search card is pulled up over the hero. Fixed, like the
      header height: it is a decorative overlap onto the background image, not
      something that should grow with the text. The hero reserves at least this
      much bottom padding so the overlap can never reach the CTA — see Hero.css. */
-  --advantages-overlap: 80px;
+  --tours-overlap: 80px;
 }
 
 html,

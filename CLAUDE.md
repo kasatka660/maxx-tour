@@ -17,7 +17,7 @@ Copy `.env.example` to `.env.local` for local work. The site renders without any
 
 A marketing site for MaxxTour.by (a Belarusian travel agency — UI copy is in Russian). Stack: Next.js (App Router), React 19, Tailwind CSS v4, TypeScript.
 
-**Minimum-server architecture.** `next.config.ts` is intentionally empty. Every page is prerendered as static content at build time; the *only* dynamic route in the whole app is `POST /api/consultation`. Check the route table printed by `npm run build` — if anything other than `/api/consultation` shows up as `ƒ (Dynamic)`, something has accidentally opted a page out of prerendering, and that is a regression worth fixing.
+**Minimum-server architecture.** `next.config.ts` holds nothing that affects the build (only the dev-only `allowedDevOrigins`). Every page is prerendered as static content at build time; the *only* dynamic route in the whole app is `POST /api/consultation`. Check the route table printed by `npm run build` — if anything other than `/api/consultation` shows up as `ƒ (Dynamic)`, something has accidentally opted a page out of prerendering, and that is a regression worth fixing.
 
 The app is host-agnostic: it needs somewhere that can run a Node function, but nothing beyond that. Do not reintroduce `output: "export"` (it would break the API route) or `basePath` (removed when the site left GitHub Pages).
 
@@ -30,18 +30,24 @@ The route handler owns all the trust boundaries — keep them intact when editin
 - **Secrets stay server-side.** `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` must never gain a `NEXT_PUBLIC_` prefix; that would ship the token to the browser.
 - **User text is HTML-escaped** before it reaches Telegram, which parses the message as HTML. Removing `escapeHtml` lets a `<` in a name silently truncate the message.
 - **Honeypot** (`website` field) returns a fake success so bots get no signal.
-- **Rate limiting** is an in-memory `Map`, which on serverless is per-instance and therefore best-effort only. If abuse becomes real, this needs a shared store — do not assume it is airtight.
+- **No rate limiting**, by decision: the honeypot handles the spam a small agency site realistically gets, and per-IP limits risk blocking real customers behind shared mobile/office IPs (carrier NAT is common in Belarus). If floods ever appear, prefer a 2–3 s time-to-submit check, a generous per-IP limit plus a per-phone limit, and a 429 message that includes the agency's phone number — and on serverless an in-memory counter is per-instance, so an accurate limit needs a shared store.
 - **Missing env vars degrade to a 503** with a Russian-language message, rather than crashing the route.
 
 Errors are logged server-side but never returned to the client verbatim — the client always gets a generic Russian message.
 
-**The app has exactly two pages plus one API route:**
+**The app has exactly four pages plus one API route:**
 
-1. **`/`** (`src/app/page.tsx`) — a long scrolling landing page. About, Visas and Contacts are on-page sections, not routes.
+1. **`/`** (`src/app/page.tsx`) — a long scrolling landing page. About, Visas and Contacts are on-page sections, not routes. The Tourvisor search card (`Tours`) sits right under the hero and is pulled up over it.
 2. **`/home`** (`src/app/home/page.tsx`) — a re-export alias of `/`, kept from the old router.
-3. **`/api/consultation`** — the form endpoint described above.
+3. **`/tours`** (`src/app/tours/page.tsx`) — the tour-search page: a cream hero with an abstract logo-style globe (inline SVG, hidden below `md`) and the headline, with the same `Tours` section pulled up over its bottom edge (default `variant="overlap"`). `variant="standalone"` remains for a placement with no hero above it.
+4. **`/cookie-policy`** (`src/app/cookie-policy/page.tsx`) — the cookie policy, linked from the cookie banner (`src/components/cookie-banner/`) and the footer. Its cookie table must match what the site actually loads; update it when adding analytics or another embed. Consent lives in `cookie-banner/consent-store.ts` (`useConsent()` hook): `accepted` / `declined` / `unset`, plus `unknown` during prerender. Optional third-party embeds must wait for `accepted` — `Map` (Yandex Maps widget) does (placeholder until then); Tourvisor is treated as essential and always loads.
+5. **`/api/consultation`** — the form endpoint described above.
 
-`src/sections/tours/Tours.tsx` is a stub that is not routed yet.
+### Tourvisor widgets
+
+Tourvisor modules are placeholders (`<div class="tv-search-form tv-moduleid-N">`) filled in by `https://tourvisor.ru/module/init.js`. They are domain-locked in the Tourvisor account, so they render only on registered domains, not on localhost. Module IDs live in one place, `src/sections/tours/modules.ts` (one constant per placement) — swap a module by changing its number there.
+
+`TourvisorModule` (`src/components/tourvisor-module/`) renders the placeholder and the script. `next/script` loads a src only once per session, so after a client-side navigation init.js does not re-run; the `onReady` callback (fired on every mount once the script has loaded) calls `window.TV?.loadModules?.()` to initialise the new placeholder. Keep that if you touch the component, or the widget goes blank when navigating between `/` and `/tours`.
 
 Because About/Contacts/Visas are sections rather than pages, header nav links are in-page anchors that smooth-scroll (`NavLinks.tsx`) — do not turn them into routes.
 
@@ -49,20 +55,22 @@ Because About/Contacts/Visas are sections rather than pages, header nav links ar
 
 ### Directory map
 
-- `src/app/` — `layout.tsx` (the shell: `<html>`, metadata, FontAwesome CSS, `ConsultationModalProvider`, `Header`/`Footer`), `page.tsx`, `home/page.tsx`, `api/consultation/route.ts`, `manifest.ts`, `globals.css`, `layout.css`.
-- `src/sections/` — landing-page sections: `hero/`, `advantages/`, `visas/`, `about/`, `contacts/`.
-- `src/components/` — shared UI used across the shell and sections: `header/`, `footer/`, `consultation-modal/`, `modal/`, `social-icons/`, `contact-icons/`, `map/`.
+- `src/app/` — `layout.tsx` (the shell: `<html>`, metadata, FontAwesome CSS, `ConsultationModalProvider`, `Header`/`Footer`), `page.tsx`, `home/page.tsx`, `tours/page.tsx`, `cookie-policy/page.tsx`, `api/consultation/route.ts`, `manifest.ts`, `globals.css`, `layout.css`.
+- `src/sections/` — page sections: `hero/`, `tours/` (also used by `/tours`), `advantages/`, `visas/`, `about/`, `contacts/`.
+- `src/components/` — shared UI used across the shell and sections: `header/`, `footer/`, `consultation-modal/`, `modal/`, `social-icons/`, `contact-icons/`, `map/`, `tourvisor-module/`.
 - `src/utils/context/` — `ConsultationModalProvider`, which owns the "Получить консультацию" modal.
 
 ### Server vs. client components
 
-Everything is a server component by default. Add `"use client"` only where a component needs state, effects, event handlers, context or browser APIs — currently `Header`, `MobileNav`, `NavLinks`, `Footer`, `Hero`, `VisaCard`, `VisaModal`, `ConsultationModal`, `AdvantageItem` and the modal context provider.
+Everything is a server component by default. Add `"use client"` only where a component needs state, effects, event handlers, context or browser APIs — currently `Header`, `CookieBanner`, `ResetConsentButton`, `Map`, `MobileNav`, `NavLinks`, `HeaderCta`, `Footer`, `VisaCard`, `VisaModal`, `ConsultationModal`, `AdvantageItem`, `TourvisorModule` and the modal context provider.
+
+The header (`src/components/header/Header.tsx`) is fixed and two-tier: a light contact strip (desktop only, collapses on scroll) above a translucent nav row that fades into the hero. Pages without a dark hero must pad their content clear of it (about 80px on mobile, about 113px from `md`).
 
 FontAwesome needs Next-specific setup, already done in `layout.tsx`: `config.autoAddCss = false` plus an explicit import of `@fortawesome/fontawesome-svg-core/styles.css`. Import icons individually (`faHeart`, …) — do not `library.add(fas)`.
 
 ## Styling convention
 
-Tailwind v4 runs through PostCSS (`@tailwindcss/postcss` in `postcss.config.js`; no `tailwind.config.js` — configuration is CSS-first in `src/app/globals.css`). Styling is **hybrid**: Tailwind utility classes inline in JSX for layout/spacing, **plus** a co-located `.css` file per component/section (e.g. `Header.tsx` + `Header.css`) for bespoke styling and named classes like `scrolled-header`, `header-link`. When editing a component's look, check both the inline classes and its sibling `.css` file.
+Tailwind v4 runs through PostCSS (`@tailwindcss/postcss` in `postcss.config.js`; no `tailwind.config.js` — configuration is CSS-first in `src/app/globals.css`). Styling is **hybrid**: Tailwind utility classes inline in JSX for layout/spacing, **plus** a co-located `.css` file per component/section (e.g. `Header.tsx` + `Header.css`) for bespoke styling and named classes like `header-strip`, `header-link`. When editing a component's look, check both the inline classes and its sibling `.css` file.
 
 Breakpoints are named `@custom-media` definitions in `src/styles/breakpoints.css`, injected into every CSS file by `@csstools/postcss-global-data` and resolved at build time by `postcss-custom-media`. Write `@media (--md) { ... }`; the values match Tailwind's scale so they line up with the `md:` utilities in JSX.
 

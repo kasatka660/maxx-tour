@@ -1,7 +1,7 @@
 import React from "react";
 
 // Single source of truth for the outline contact icons (phone, address, hours,
-// email) that appear in the Topbar, MobileNav and Contacts section. They stroke
+// email) that appear in the Header strip, MobileNav and Contacts section. They stroke
 // with `currentColor`, so colour is controlled by the parent's CSS; pass
 // `color` to override (e.g. the red icons in the Contacts section).
 

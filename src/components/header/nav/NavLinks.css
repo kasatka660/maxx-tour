@@ -1,6 +1,5 @@
-/* Base nav link with an animated red underline on hover. Contextual colour
-   overrides live where the context does: .scrolled-header in Header.css and
-   .mobile-nav in MobileNav.css. */
+/* Base nav link with an animated red underline on hover. The mobile menu's
+   colour override lives in MobileNav.css (.mobile-nav). */
 .header-link {
   color: var(--dark);
   position: relative;

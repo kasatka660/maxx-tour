@@ -5,6 +5,7 @@ import "./globals.css";
 import "./layout.css";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
+import CookieBanner from "../components/cookie-banner/CookieBanner";
 import { ConsultationModalProvider } from "../utils/context/consultation-modal";
 
 // FontAwesome injects its own <style> tag at import time, which double-renders
@@ -57,6 +58,7 @@ export default function RootLayout({
           <Header />
           {children}
           <Footer />
+          <CookieBanner />
         </ConsultationModalProvider>
       </body>
     </html>

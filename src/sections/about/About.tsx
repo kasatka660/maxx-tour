@@ -10,8 +10,8 @@ const About: React.FC = () => {
         id="about"
       >
         <h2 className="text-center mb-12">О компании</h2>
-        <section className="about-header flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-24 items-center md:items-stretch text-center md:text-left max-w-5xl mx-auto">
-          <div className="shrink-0 w-[200px] sm:w-[240px] md:w-[260px] lg:w-[300px] relative overflow-hidden shadow-lg">
+        <section className="about-header flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-18 items-center md:items-stretch text-center md:text-left max-w-5xl mx-auto">
+          <div className="shrink-0 w-[200px] sm:w-[240px] md:w-[260px] lg:w-[300px] relative overflow-hidden shadow-lg rounded-[30px]">
             {/* eslint-disable-next-line @next/next/no-img-element -- the
                 image flows normally on mobile but fills an absolute box from
                 md up, which next/image's layout modes can't express. */}
@@ -29,26 +29,47 @@ const About: React.FC = () => {
             <div>
               <p className="about-text mb-2">
                 <span>
-                  <strong>MaxxTour</strong> — это семейное турагентство в
-                  Минске, основанное на любви к путешествиям и заботе о каждом
-                  клиенте. Мы верим, что каждое путешествие должно быть
-                  особенным.
+                  Для меня идеальный отпуск начинается со знакомства с вами:
+                  вашим ритмом, вкусами и тем, каких эмоций вы ждёте от поездки.
+                  Я против шаблонных решений, поэтому сначала спокойно обсудим
+                  ваш желаемый формат отдыха, а затем я соберу маршрут, отели и
+                  мелочи, созданные именно под вас.
                 </span>
               </p>
               <p className="about-text mb-2">
                 <span>
-                  Мы не просто продаём туры — мы помогаем создавать незабываемые
-                  воспоминания. Индивидуальный подход, честные цены и поддержка
-                  на каждом этапе — от первой консультации до возвращения домой.
+                  <strong>Официально и безопасно:</strong> сведения внесены в
+                  Реестр субъектов туристической деятельности Республики
+                  Беларусь. Работаем в офисе&nbsp;и онлайн.
                 </span>
               </p>
-              <p className="about-text mb-2">
-                <span>
-                  Наша команда подберёт лучший вариант именно для вас, учитывая
-                  все ваши пожелания и бюджет. Мы работаем с проверенными
-                  туроператорами и гарантируем качество каждого тура.
-                </span>
-              </p>
+              {/* A div, not a p: a <p> can't contain <ul>/<div>, and the
+                  browser would split it, breaking hydration. */}
+              <div className="about-text mb-2">
+                <p>
+                  <strong>Наша репутация — главный приоритет:</strong>
+                </p>
+                <ul>
+                  <li>
+                    <strong> · Надёжные партнёры: </strong>бронируем туры только
+                    через проверенных годами партнёров - туроператоров.
+                  </li>
+                  <li>
+                    <strong>· Визовая поддержка: </strong>опыт измеряется не
+                    годами, а сотнями ситуаций, которые мы уже успешно прошли.
+                    Познакомиться с примерами наших нестандартных кейсов можно в
+                    Telegram-канале.
+                  </li>
+                  <li>
+                    <strong>· Забота на каждом этапе: </strong> полное
+                    сопровождение — от первой заявки до вашего возвращения домой
+                    / получения визы.
+                  </li>
+                </ul>
+                <p className="mt-2">
+                  С заботой о вашем отдыхе, Наталья Сикорская.
+                </p>
+              </div>
             </div>
           </div>
         </section>

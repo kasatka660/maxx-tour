@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import "./Footer.css";
 import SocialLinks from "../social-icons/SocialIcons";
 
@@ -10,8 +11,11 @@ const Footer: React.FC = () => {
       <div className="container flex flex-col md:flex-row justify-between">
         <div>
           <div className="flex flex-col mb-6">
-            <span>Реквизиты: ИП Макстур</span>
-            <span>Р/с: BY11 ALFA 1111 1111 1111 1111 0000 БИК: ALFABYXXX</span>
+            <span>ИП Сикорская Наталья Александровна, УНП 193880975</span>
+            <span>
+              Р/с: BY81 UNBS 3013 0291 2000 0001 3933 в ЗАО «БСБ Банк», БИК:
+              UNBSBY2X
+            </span>
             <span>Адрес: 220116, г. Минск, пр. газеты Правды, 1</span>
           </div>
           <div className="md:block hidden">
@@ -38,13 +42,9 @@ const Footer: React.FC = () => {
             >
               Политика конфиденциальности
             </a>
-            <a
-              href="/docs/politika-cookie.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <Link href="/cookie-policy">
               Политика обработки файлов cookie
-            </a>
+            </Link>
           </div>
 
           <div className="footer-socials flex gap-4 items-center">
@@ -53,7 +53,7 @@ const Footer: React.FC = () => {
             <button
               className="footer-top ml-auto"
               id="backToTop"
-              aria-label="Back to top"
+              aria-label="Наверх"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <svg

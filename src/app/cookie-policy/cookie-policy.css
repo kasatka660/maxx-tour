@@ -1,0 +1,108 @@
+/* The header is fixed and this page has no hero, so the content has to clear
+   it — same offsets as /tours (tours-page.css). */
+.cookie-policy {
+  padding-top: 110px;
+  padding-bottom: 64px;
+}
+
+@media (--md) {
+  .cookie-policy {
+    padding-top: 170px;
+  }
+}
+
+/* A readable text column, aligned to the same left edge as other content. */
+.cookie-policy__article {
+  max-width: calc(48rem + 48px);
+  color: var(--dark);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.cookie-policy__article h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.cookie-policy__article h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.cookie-policy__article p {
+  margin-bottom: 1rem;
+}
+
+.cookie-policy__article a {
+  color: var(--red-dark);
+  text-decoration: underline;
+}
+
+.cookie-policy__meta {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.cookie-policy__article code {
+  font-size: 0.85em;
+  background: var(--gray-light);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+/* Wide table scrolls inside its own box on phones instead of the page. */
+.cookie-policy__table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+}
+
+.cookie-policy__table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-policy__table th,
+.cookie-policy__table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cookie-policy__table th {
+  background: var(--gray-light);
+  font-weight: 700;
+}
+
+.cookie-policy__table tr:last-child td {
+  border-bottom: none;
+}
+
+.cookie-policy__reset {
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.625rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--white);
+  color: var(--red-dark);
+  border: 2px solid var(--red);
+  border-radius: 30px;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.cookie-policy__reset:hover {
+  background: var(--red);
+  color: var(--white);
+}

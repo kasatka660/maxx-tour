@@ -1,8 +1,14 @@
+/* The card straddles the Visas → About boundary: the lower half of this
+   section is painted in About's grey, so the card reads as half on each block
+   at any card height (it stacks taller on mobile). */
+.advantages-container {
+  background: linear-gradient(to top, transparent 50%, var(--gray-light) 50%);
+}
+
 .advantages-card {
-  position: relative;
-  z-index: 2;
   max-width: 75rem;
-  margin: calc(-1 * var(--advantages-overlap)) auto 0;
+  /* No margin: Visas' and About's container-padded already space it. */
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
   background: var(--white);

@@ -40,8 +40,8 @@ To set it up:
 your bot.
 
 The endpoint validates name/phone, drops submissions that trip a hidden honeypot
-field, escapes user text before handing it to Telegram's HTML parser, and
-best-effort rate-limits to 5 submissions per IP per 10 minutes.
+field, and escapes user text before handing it to Telegram's HTML parser. There is no
+rate limiting (see CLAUDE.md for why, and what to add if spam ever gets through).
 
 ## Scripts
 

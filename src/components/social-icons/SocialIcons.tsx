@@ -1,7 +1,7 @@
 import React from "react";
 
 // Single source of truth for the site's social / messenger presence.
-// The SVG glyphs and the profile URLs used to be copy-pasted into the Topbar,
+// The SVG glyphs and the profile URLs used to be copy-pasted into the Header,
 // MobileNav, Footer and Contacts — edit them here instead.
 
 interface IconProps {
@@ -58,7 +58,7 @@ export const socialLinks: SocialLink[] = [
 interface SocialLinksProps {
   // Pixel size of each icon. Defaults to the icons' own 22px.
   size?: number;
-  // Class applied to each `<a>` wrapper (e.g. `topbar-social`).
+  // Class applied to each `<a>` wrapper (e.g. `header-strip__social`).
   linkClassName?: string;
 }
 

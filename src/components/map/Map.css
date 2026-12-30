@@ -1,0 +1,81 @@
+/* The map and its consent placeholder share one box, so swapping between
+   them never shifts the Contacts layout. */
+.map-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  /* Same floor for map and placeholder, so swapping them never shifts the
+     layout; tall enough on phones for the consent panel to clear the pin. */
+  min-height: 20rem;
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+/* Sketch of the area fills the box; the consent panel sits along the bottom. */
+.map-placeholder {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: #f4f1ec;
+  color: var(--dark);
+}
+
+.map-placeholder__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-placeholder__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.125rem;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  text-align: center;
+}
+
+.map-placeholder__text {
+  max-width: 26rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.map-placeholder__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.map-placeholder__allow {
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  background: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.map-placeholder__allow:hover {
+  background: var(--red-dark);
+}
+
+.map-placeholder__external {
+  color: var(--red-dark);
+  font-weight: 600;
+  text-decoration: underline;
+}

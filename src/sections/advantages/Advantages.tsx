@@ -8,7 +8,6 @@ import {
 import AdvantageItem from "./advantage-item/AdvantageItem";
 import type { Advantage } from "./advantage-item/AdvantageItem";
 
-// TODO: cards 2–4 ещё placeholder — ждём контент от пользователя.
 const advantages: Advantage[] = [
   {
     id: "personal",

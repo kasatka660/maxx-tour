@@ -6,10 +6,9 @@ import "./NavLinks.css";
 
 // Section anchors that smooth-scroll to a Home section.
 const sectionLinks = [
-  { id: "visas", label: "Визы" },
-  { id: "advantages", label: "Преимущества" },
-  { id: "about", label: "О нас" },
   { id: "tours", label: "Туры" },
+  { id: "visas", label: "Визы" },
+  { id: "about", label: "О нас" },
   { id: "contacts", label: "Контакты" },
 ];
 

@@ -1,0 +1,25 @@
+/* Smaller sibling of the old hero CTA: same red pill, sized to sit in the nav.
+   Stays red-on-white in every header state (transparent, scrolled, menu open). */
+.header-cta {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  background-color: var(--red);
+  color: var(--white);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.header-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+
+.header-cta:active {
+  transform: translateY(0);
+}

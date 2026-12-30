@@ -1,16 +1,18 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 60svh;
+  min-height: 55svh;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0;
-  /* Bottom padding in rem: it has to clear --advantages-overlap (80px),
+  /* Bottom padding in rem: it has to clear --tours-overlap (80px),
      and the clearance must grow with the text, or a reader on a large
-     browser font ends up with the advantages card over the CTA. 7rem is
+     browser font ends up with the tour-search card over the subtitle. 7rem is
      the 110px this used to be, give or take 2px. */
-  padding: 100px 20px 7rem;
+  /* 24px sides == .container's gutter, so the hero text lines up with the
+     left edge of the tour-search card below it. */
+  padding: 100px 24px 7rem;
   overflow: hidden;
   text-align: center;
 }
@@ -35,6 +37,7 @@
   font-weight: 700;
   margin-bottom: 20px;
   line-height: 1.2;
+  max-width: 42rem;
 }
 
 .hero-title__rest {
@@ -49,58 +52,39 @@
   font-size: clamp(1rem, 2.5vw, 1.25rem);
   margin-bottom: 30px;
   line-height: 1.6;
-}
-
-.hero-cta {
-  width: 100%;
-  padding: 14px 24px;
-  font-size: 1rem;
-  font-weight: 600;
-  background-color: var(--red);
-  color: var(--white);
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
-}
-
-.hero-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-}
-
-.hero-cta:active {
-  transform: translateY(0);
-}
-
-/* From the sm breakpoint up, let the CTA size to its content instead of
-   filling the row. */
-@media (--sm) {
-  .hero-cta {
-    width: auto;
-    padding: 16px 44px;
-  }
+  /* Kept to a readable measure; the column itself is as wide as the card. */
+  max-width: 36rem;
 }
 
 @media (--sm) {
   .hero {
-    min-height: 90vh;
+    min-height: 65vh;
   }
 }
 
 @media (--md) {
   .hero {
-    min-height: 70vh;
-    /* 2.5rem == the 40px this was; at a doubled root font it reaches 80px
-       and exactly clears --advantages-overlap. */
-    padding: 100px clamp(40px, 8vw, 120px) 2.5rem;
+    min-height: 60vh;
+    /* 3.5rem plus the subtitle's 30px margin clears --tours-overlap (80px)
+       at the default root font, and grows with larger browser fonts. */
+    padding: 100px 24px 3.5rem;
   }
 }
 
 @media (--lg) {
   .hero {
-    min-height: 90vh;
+    min-height: 70vh;
   }
+}
+
+/* Centred hero text. Dropping the `hero-content--centered` class in Hero.tsx
+   gives left-aligned text (the title and subtitle keep their max-widths
+   either way). */
+.hero-content--centered {
+  text-align: center;
+}
+
+.hero-content--centered .hero-title,
+.hero-content--centered .hero-subtitle {
+  margin-inline: auto;
 }
